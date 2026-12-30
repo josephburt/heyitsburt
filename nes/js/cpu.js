@@ -115,8 +115,8 @@
 
     const imm = function () { const a = C.pc; C.pc = (C.pc + 1) & 0xffff; return a; };
     const zp = function () { const a = C.read(C.pc); C.pc = (C.pc + 1) & 0xffff; return a; };
-    const zpx = function () { return (C.read(C.pc++) + C.x) & 0xff; };
-    const zpy = function () { return (C.read(C.pc++) + C.y) & 0xff; };
+    const zpx = function () { const a = (C.read(C.pc) + C.x) & 0xff; C.pc = (C.pc + 1) & 0xffff; return a; };
+    const zpy = function () { const a = (C.read(C.pc) + C.y) & 0xff; C.pc = (C.pc + 1) & 0xffff; return a; };
     const abs = function () { const a = C.read16(C.pc); C.pc = (C.pc + 2) & 0xffff; return a; };
     const absx = function (pen) {
       const base = C.read16(C.pc); C.pc = (C.pc + 2) & 0xffff;
@@ -131,18 +131,21 @@
       return a;
     };
     const indx = function () {
-      const z = (C.read(C.pc++) + C.x) & 0xff;
+      const z = (C.read(C.pc) + C.x) & 0xff;
+      C.pc = (C.pc + 1) & 0xffff;
       return C.read(z) | (C.read((z + 1) & 0xff) << 8);
     };
     const indy = function (pen) {
-      const z = C.read(C.pc++);
+      const z = C.read(C.pc);
+      C.pc = (C.pc + 1) & 0xffff;
       const base = C.read(z) | (C.read((z + 1) & 0xff) << 8);
       const a = (base + C.y) & 0xffff;
       if (pen && pageCrossed(base, a)) extra = 1;
       return a;
     };
     const rel = function () {
-      let off = C.read(C.pc++);
+      let off = C.read(C.pc);
+      C.pc = (C.pc + 1) & 0xffff;
       if (off & 0x80) off -= 256;
       return off;
     };
@@ -172,10 +175,6 @@
     const anda = function (a) { C.a &= C.read(a); C.setZN(C.a); };
     const ora = function (a) { C.a |= C.read(a); C.setZN(C.a); };
     const eor = function (a) { C.a ^= C.read(a); C.setZN(C.a); };
-    const cmpx = function (reg, a) {
-      t = (reg - C.read(a)) & 0x1ff;
-      C.setC(reg >= C.read ? (reg >= (t === ((reg - (t & 0xff)) & 0xff) ? C.read(a) : C.read(a))) : false);
-    };
     const cmp = function (reg, a) {
       const m = C.read(a);
       C.setC(reg >= m);
@@ -427,6 +426,7 @@
 
       // unofficial used by many carts
       case 0x1a: case 0x3a: case 0x5a: case 0x7a: case 0xda: case 0xfa:
+        C.cycles += 2; break;
       case 0x80: case 0x82: case 0x89: case 0xc2: case 0xe2:
         C.pc = (C.pc + 1) & 0xffff; C.cycles += 2; break;
       case 0x04: case 0x44: case 0x64:
