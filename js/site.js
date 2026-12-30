@@ -4,7 +4,11 @@
   const GITHUB_USER = "josephburt";
   const EXCLUDED_REPOS = new Set(["heyitsburt", "rdgwllc"]);
   const LIVE_URLS = {
-    services: "https://services.burtlabs.org/"
+    "lingbao-k98-panel": "https://lingbao.burtlabs.org/",
+    "super-world-brawlers": "https://swb.burtlabs.org/",
+    gameroom: "https://gameroom.burtlabs.org/",
+    services: "https://services.burtlabs.org/",
+    pbre: "https://pbre.burtlabs.org/"
   };
   const LANG_COLORS = {
     JavaScript: "#f1e05a",
