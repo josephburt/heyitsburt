@@ -1,10 +1,27 @@
 :root {
-  --ink: #161410;
-  --muted: #5c574e;
-  --paper: #f6f1e6;
-  --paper-2: #efe8d8;
-  --line: #d9d0bc;
-  --navy: #1a2744;
-  --navy-2: #24365c;
-  --red: #9e2a2b;
+  color-scheme: dark;
+
+  --bg: #111214;
+  --bg-elev: #17191d;
+  --bg-card: #1c1f25;
+  --bg-card-hover: #22262d;
+
+  --border: #292d35;
+  --border-strong: #393f4a;
+
+  --text: #ece9e2;
+  --muted: #a19c92;
+  --dim: #79756c;
+
+  --amber: #e39a45;
+  --amber-bright: #f0ad5c;
+  --amber-soft: rgba(227, 154, 69, 0.13);
+  --amber-line: rgba(227, 154, 69, 0.42);
+
+  --sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
 }

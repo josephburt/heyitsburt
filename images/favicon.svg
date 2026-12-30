@@ -1,4 +1,4 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="10" fill="#1a2744"/>
-  <text x="32" y="42" font-family="Georgia, serif" font-weight="700" font-size="28" text-anchor="middle" fill="#f4f0e6">B.</text>
+  <rect width="64" height="64" rx="12" fill="#17191d" stroke="#e39a45" stroke-width="2.5"/>
+  <text x="32" y="42" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-weight="700" font-size="28" text-anchor="middle" fill="#ece9e2">B<tspan fill="#e39a45">.</tspan></text>
 </svg>
