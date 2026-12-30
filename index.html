@@ -6,7 +6,7 @@
   <title>Hey, it's Burt</title>
   <meta name="description" content="Joseph Burt — builder, tinkerer, and signal chaser in the DFW area. Projects, experiments, and computer repair for Ellis County, Texas.">
   <link rel="canonical" href="https://heyitsburt.com/">
-  <meta name="theme-color" content="#1a2744">
+  <meta name="theme-color" content="#111214">
 
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://heyitsburt.com/">
@@ -25,8 +25,8 @@
 
   <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
   <link rel="apple-touch-icon" href="images/favicon.svg">
-  <link rel="stylesheet" href="css/themes.css?v=3">
-  <link rel="stylesheet" href="css/styles.css?v=3">
+  <link rel="stylesheet" href="css/themes.css?v=4">
+  <link rel="stylesheet" href="css/styles.css?v=4">
 
   <script type="application/ld+json">
   {
@@ -63,6 +63,7 @@
       <nav class="nav" aria-label="Primary">
         <a href="#about">About</a>
         <a href="#projects">Projects</a>
+        <a href="#repair">Repair</a>
         <a class="nav-cta" href="#connect">Connect</a>
       </nav>
     </div>
@@ -70,96 +71,239 @@
 
   <main id="main">
     <section class="hero" id="top" aria-label="Introduction">
-      <canvas class="spectrum" id="spectrum" aria-hidden="true"></canvas>
-      <div class="hero-shade" aria-hidden="true"></div>
-
-      <div class="wrap hero-grid">
-        <div>
-          <p class="eyebrow">Dallas–Fort Worth</p>
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <p class="eyebrow">Dallas–Fort Worth · Ellis County, TX</p>
           <h1>Hey, it's Burt.</h1>
           <p class="lede">I'm Joseph Burt. I build, tinker, and chase signals — and I share the work. Computer repair for Ellis County lives at <a href="https://services.burtlabs.org/" rel="noopener">services.burtlabs.org</a>.</p>
           <div class="hero-actions">
-            <a class="btn primary" href="#connect">Connect</a>
-            <a class="text-link" href="#projects">View projects</a>
+            <a class="btn primary" href="#projects">View projects</a>
+            <a class="btn" href="#connect">Connect</a>
+            <a class="text-link" href="https://github.com/josephburt" rel="me noopener">github.com/josephburt →</a>
           </div>
         </div>
 
-        <aside class="rig" aria-label="Receiver">
-          <p class="rig-label">Frequency</p>
-          <div class="rig-freq">
-            <strong id="vfo">433.920</strong>
-            <span>MHz</span>
+        <div class="hero-meta" aria-label="Quick overview">
+          <div class="meta-item">
+            <span class="meta-label">Location</span>
+            <span class="meta-value">DFW / Ellis County</span>
           </div>
-          <p class="rig-hint">Click the waterfall to tune.</p>
-        </aside>
-      </div>
-
-      <div class="freq-scale wrap" aria-hidden="true">
-        <span>24 MHz</span>
-        <span class="line"></span>
-        <span>433.92</span>
-        <span class="line"></span>
-        <span>1300 MHz</span>
-      </div>
-    </section>
-
-    <section id="about" class="section">
-      <div class="wrap">
-        <header class="section-head">
-          <p class="eyebrow">About</p>
-          <h2>Builder, tinkerer, signal chaser.</h2>
-        </header>
-        <div class="about-copy">
-          <p>I'm Joseph Burt, based in the DFW area. I break things to understand them, build things to prove I can, and share what I learn.</p>
-          <p>Most of what I do sits at the intersection of hardware, software, and curiosity. This site is the homepage for that work — projects, experiments, and whatever I'm on this week.</p>
-          <p>If a neighbor needs a computer diagnosed or brought back, that's <a href="https://services.burtlabs.org/" rel="noopener">Burt Labs</a> — repair for Palmer, Waxahachie, and nearby Ellis County.</p>
+          <div class="meta-item">
+            <span class="meta-label">Public Repos</span>
+            <span class="meta-value" id="repo-count">7 active</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Focus</span>
+            <span class="meta-value">Hardware &amp; Software</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Local Shop</span>
+            <a class="meta-value" href="https://services.burtlabs.org/" rel="noopener">Burt Labs →</a>
+          </div>
         </div>
       </div>
     </section>
 
-    <section id="projects" class="section muted">
+    <section id="about" class="section alt">
       <div class="wrap">
-        <header class="section-head">
-          <p class="eyebrow">Projects</p>
-          <h2>What's live</h2>
-        </header>
-        <table class="list">
-          <thead>
-            <tr>
-              <th>Project</th>
-              <th>Status</th>
-            </tr>
-          </thead>
-          <tbody>
-            <tr>
-              <td>
-                <a href="/nes/">
-                  <span class="name">GROK NES</span>
-                  <span class="desc">In-browser NES emulator. Drop in a .nes ROM and play it here.</span>
-                </a>
-              </td>
-              <td>Live</td>
-            </tr>
-            <tr>
-              <td>
-                <a href="https://pbre.burtlabs.org/" rel="noopener">
-                  <span class="name">PBRE</span>
-                  <span class="desc">Open-source web app to control Pax 3 vaporizers.</span>
-                </a>
-              </td>
-              <td>Live</td>
-            </tr>
-            <tr>
-              <td>
-                <a href="https://services.burtlabs.org/" rel="noopener">
-                  <span class="name">Burt Labs</span>
-                  <span class="desc">Computer repair for Ellis County, Texas.</span>
-                </a>
-              </td>
-              <td>Live</td>
-            </tr>
-          </tbody>
-        </table>
+        <div class="about-grid">
+          <div>
+            <header class="section-head">
+              <p class="eyebrow">About</p>
+              <h2>Builder, tinkerer, signal chaser.</h2>
+            </header>
+            <div class="about-copy">
+              <p>I'm Joseph Burt, based in the DFW area. I break things to understand them, build things to prove I can, and share what I learn.</p>
+              <p>Most of what I do sits at the intersection of hardware, software, and curiosity. This site is the homepage for that work — projects, experiments, and whatever I'm on this week.</p>
+              <p>If a neighbor needs a computer diagnosed or brought back, that's <a href="https://services.burtlabs.org/" rel="noopener">Burt Labs</a> — repair for Palmer, Waxahachie, and nearby Ellis County.</p>
+            </div>
+          </div>
+
+          <aside class="bench-panel" aria-label="On the bench">
+            <div class="bench-panel-head">
+              <span class="bench-indicator"><span class="bench-dot"></span>On the bench</span>
+              <span>DFW</span>
+            </div>
+            <dl class="bench-list">
+              <div class="bench-row">
+                <dt>Hardware</dt>
+                <dd>Diagnostics, repair, firmware dumps, and custom tools</dd>
+              </div>
+              <div class="bench-row">
+                <dt>Software</dt>
+                <dd>Open-source web apps, control panels, and experiments</dd>
+              </div>
+              <div class="bench-row">
+                <dt>Streaming</dt>
+                <dd>Live builds and tinkering on YouTube and X</dd>
+              </div>
+              <div class="bench-row">
+                <dt>Shop</dt>
+                <dd>Palmer, Waxahachie &amp; Ellis County, Texas</dd>
+              </div>
+            </dl>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="section">
+      <div class="wrap">
+        <div class="section-head-row">
+          <header class="section-head">
+            <p class="eyebrow">Projects</p>
+            <h2>What's live</h2>
+            <p>Public repositories pulled directly from GitHub, sorted by most recently pushed.</p>
+          </header>
+          <div class="sync-status" id="sync-status" aria-live="polite">
+            <span class="sync-dot"></span>
+            <span id="sync-text">Snapshot · 7 repos</span>
+          </div>
+        </div>
+
+        <div class="filter-bar" id="filter-bar" role="group" aria-label="Filter repositories by language"></div>
+
+        <div class="repo-grid" id="repo-grid">
+          <article class="repo-card" data-lang="Python">
+            <div class="repo-head">
+              <a class="repo-name" href="https://github.com/josephburt/lingbao-k98-panel" rel="noopener">lingbao-k98-panel</a>
+            </div>
+            <p class="repo-desc">English-first, readable web control panel for the LINGBAO K98 keyboard (lighting, remap, macros) - GitHub Pages</p>
+            <div class="repo-foot">
+              <div class="repo-meta">
+                <span class="lang"><span class="lang-dot" style="background:#3572a5"></span>Python</span>
+                <span>Dec 2026</span>
+              </div>
+              <div class="repo-links">
+                <a href="https://github.com/josephburt/lingbao-k98-panel" rel="noopener">Code ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="repo-card" data-lang="JavaScript">
+            <div class="repo-head">
+              <a class="repo-name" href="https://github.com/josephburt/super-world-brawlers" rel="noopener">super-world-brawlers</a>
+            </div>
+            <p class="repo-desc">SUPER WORLD BRAWLERS — HD-2D / 16-Bit Global Arcade Fighting Game with 81 fighters, 42 stages, and Online 1v1</p>
+            <div class="repo-foot">
+              <div class="repo-meta">
+                <span class="lang"><span class="lang-dot" style="background:#f1e05a"></span>JavaScript</span>
+                <span>Dec 2026</span>
+              </div>
+              <div class="repo-links">
+                <a href="https://github.com/josephburt/super-world-brawlers" rel="noopener">Code ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="repo-card" data-lang="Python">
+            <div class="repo-head">
+              <a class="repo-name" href="https://github.com/josephburt/pixel2rom-walleye" rel="noopener">pixel2rom-walleye</a>
+            </div>
+            <p class="repo-desc empty">No description on GitHub yet.</p>
+            <div class="repo-foot">
+              <div class="repo-meta">
+                <span class="lang"><span class="lang-dot" style="background:#3572a5"></span>Python</span>
+                <span>Nov 2026</span>
+              </div>
+              <div class="repo-links">
+                <a href="https://github.com/josephburt/pixel2rom-walleye" rel="noopener">Code ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="repo-card" data-lang="Other">
+            <div class="repo-head">
+              <a class="repo-name" href="https://github.com/josephburt/MyLuma-7-Firmware-Dump" rel="noopener">MyLuma-7-Firmware-Dump</a>
+            </div>
+            <p class="repo-desc">This is a firmware dump of the device from Simple Share called MyLuma, and it's a 7-inch smart display.</p>
+            <div class="repo-foot">
+              <div class="repo-meta">
+                <span>Oct 2026</span>
+              </div>
+              <div class="repo-links">
+                <a href="https://github.com/josephburt/MyLuma-7-Firmware-Dump" rel="noopener">Code ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="repo-card" data-lang="JavaScript">
+            <div class="repo-head">
+              <a class="repo-name" href="https://github.com/josephburt/gameroom" rel="noopener">gameroom</a>
+              <a class="repo-live-badge" href="https://gameroom.burtlabs.org" rel="noopener">Live ↗</a>
+            </div>
+            <p class="repo-desc">Browser NES emulator — drop in a .nes ROM and play. Static GitHub Pages site.</p>
+            <div class="repo-foot">
+              <div class="repo-meta">
+                <span class="lang"><span class="lang-dot" style="background:#f1e05a"></span>JavaScript</span>
+                <span>Sep 2026</span>
+              </div>
+              <div class="repo-links">
+                <a href="https://github.com/josephburt/gameroom" rel="noopener">Code ↗</a>
+                <a href="https://gameroom.burtlabs.org" rel="noopener">Live ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="repo-card" data-lang="HTML">
+            <div class="repo-head">
+              <a class="repo-name" href="https://github.com/josephburt/services" rel="noopener">services</a>
+              <a class="repo-live-badge" href="https://services.burtlabs.org/" rel="noopener">Live ↗</a>
+            </div>
+            <p class="repo-desc">Burt Labs computer repair and support — Ellis County, Texas. Hosted at services.burtlabs.org</p>
+            <div class="repo-foot">
+              <div class="repo-meta">
+                <span class="lang"><span class="lang-dot" style="background:#e34c26"></span>HTML</span>
+                <span>Sep 2026</span>
+              </div>
+              <div class="repo-links">
+                <a href="https://github.com/josephburt/services" rel="noopener">Code ↗</a>
+                <a href="https://services.burtlabs.org/" rel="noopener">Live ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="repo-card" data-lang="TypeScript">
+            <div class="repo-head">
+              <a class="repo-name" href="https://github.com/josephburt/PBRE" rel="noopener">PBRE</a>
+              <a class="repo-live-badge" href="http://pbre.burtlabs.org/" rel="noopener">Live ↗</a>
+            </div>
+            <p class="repo-desc">PBRE (Puffing Bluetooth Re-Engineered) — open source web app to control Pax 3 vaporizers. Based on evertonstz/pax-romana.</p>
+            <div class="repo-foot">
+              <div class="repo-meta">
+                <span class="lang"><span class="lang-dot" style="background:#3178c6"></span>TypeScript</span>
+                <span>Aug 2026</span>
+              </div>
+              <div class="repo-links">
+                <a href="https://github.com/josephburt/PBRE" rel="noopener">Code ↗</a>
+                <a href="http://pbre.burtlabs.org/" rel="noopener">Live ↗</a>
+              </div>
+            </div>
+          </article>
+        </div>
+
+        <div class="projects-footer">
+          <a class="text-link" href="https://github.com/josephburt?tab=repositories" rel="me noopener">Browse all repositories on GitHub →</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="repair" class="section alt">
+      <div class="wrap">
+        <div class="repair-band">
+          <div>
+            <p class="eyebrow">Burt Labs · Local Shop</p>
+            <h2>Computer repair for Ellis County, Texas.</h2>
+            <p>Straightforward diagnostics, hardware repair, and cleanup for neighbors in Palmer, Waxahachie, and nearby towns.</p>
+            <div class="repair-tags">
+              <span>Diagnostics</span>
+              <span>Hardware upgrades</span>
+              <span>OS recovery</span>
+              <span>Local support</span>
+            </div>
+          </div>
+          <a class="btn primary" href="https://services.burtlabs.org/" rel="noopener">Visit services.burtlabs.org →</a>
+        </div>
       </div>
     </section>
 
@@ -170,26 +314,41 @@
           <h2>Find me online</h2>
           <p>YouTube and X are where I stream. GitHub is the source. Burt Labs is the shop.</p>
         </header>
-        <div class="connect">
-          <a href="https://www.youtube.com/@HeyItsBurt-Main" rel="me noopener">
-            <span class="platform">YouTube</span>
-            <span class="handle">@HeyItsBurt-Main</span>
+        <div class="connect-grid">
+          <a class="connect-card" href="https://www.youtube.com/@HeyItsBurt-Main" rel="me noopener">
+            <div>
+              <span class="connect-platform">YouTube</span>
+              <span class="connect-sub">Streams, builds, and deep dives</span>
+            </div>
+            <span class="connect-handle">@HeyItsBurt-Main</span>
           </a>
-          <a href="https://x.com/josephburt" rel="me noopener">
-            <span class="platform">X</span>
-            <span class="handle">@josephburt</span>
+          <a class="connect-card" href="https://x.com/josephburt" rel="me noopener">
+            <div>
+              <span class="connect-platform">X</span>
+              <span class="connect-sub">Quick updates and live sessions</span>
+            </div>
+            <span class="connect-handle">@josephburt</span>
           </a>
-          <a href="https://github.com/josephburt" rel="me noopener">
-            <span class="platform">GitHub</span>
-            <span class="handle">josephburt</span>
+          <a class="connect-card" href="https://github.com/josephburt" rel="me noopener">
+            <div>
+              <span class="connect-platform">GitHub</span>
+              <span class="connect-sub">Open-source code and experiments</span>
+            </div>
+            <span class="connect-handle">josephburt</span>
           </a>
-          <a href="https://www.linkedin.com/in/heyitsburt/" rel="me noopener">
-            <span class="platform">LinkedIn</span>
-            <span class="handle">in/heyitsburt</span>
+          <a class="connect-card" href="https://www.linkedin.com/in/heyitsburt/" rel="me noopener">
+            <div>
+              <span class="connect-platform">LinkedIn</span>
+              <span class="connect-sub">Background and work history</span>
+            </div>
+            <span class="connect-handle">in/heyitsburt</span>
           </a>
-          <a href="https://services.burtlabs.org/" rel="noopener">
-            <span class="platform">Ellis County repair</span>
-            <span class="handle">services.burtlabs.org</span>
+          <a class="connect-card wide" href="https://services.burtlabs.org/" rel="noopener">
+            <div>
+              <span class="connect-platform">Burt Labs — Ellis County Computer Repair</span>
+              <span class="connect-sub">Local diagnostics, repairs, and support for Palmer, Waxahachie &amp; surrounding areas</span>
+            </div>
+            <span class="connect-handle">services.burtlabs.org →</span>
           </a>
         </div>
       </div>
@@ -198,11 +357,17 @@
 
   <footer class="site-footer">
     <div class="wrap foot">
-      <p>Dallas–Fort Worth · Ellis County, Texas</p>
-      <p>© <span id="y"></span> Joseph Burt · Hey, it's Burt · <a href="https://services.burtlabs.org/" rel="noopener">services.burtlabs.org</a> · <a href="https://github.com/josephburt" rel="noopener">GitHub</a> · <a href="https://x.com/josephburt" rel="noopener">X</a> · <a href="https://www.youtube.com/@HeyItsBurt-Main" rel="noopener">YouTube</a> · <a href="https://www.linkedin.com/in/heyitsburt/" rel="noopener">LinkedIn</a></p>
+      <p>© <span id="y"></span> Joseph Burt · Hey, it's Burt · Dallas–Fort Worth, TX</p>
+      <div class="foot-links">
+        <a href="https://services.burtlabs.org/" rel="noopener">Burt Labs</a>
+        <a href="https://github.com/josephburt" rel="noopener">GitHub</a>
+        <a href="https://x.com/josephburt" rel="noopener">X</a>
+        <a href="https://www.youtube.com/@HeyItsBurt-Main" rel="noopener">YouTube</a>
+        <a href="https://www.linkedin.com/in/heyitsburt/" rel="noopener">LinkedIn</a>
+      </div>
     </div>
   </footer>
 
-  <script src="js/site.js?v=3" defer></script>
+  <script src="js/site.js?v=4" defer></script>
 </body>
 </html>
