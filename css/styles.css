@@ -68,9 +68,9 @@ a { color: var(--navy-2); }
   font-weight: 600;
   font-size: 0.95rem;
 }
-.nav-cta {
+.nav a.nav-cta {
   background: var(--navy);
-  color: var(--paper) !important;
+  color: var(--paper);
   text-decoration: none;
   padding: 8px 14px;
   border-radius: 999px;
@@ -146,11 +146,11 @@ h2 { font-size: clamp(1.5rem, 3vw, 1.9rem); margin: 0 0 8px; }
   border: 1px solid var(--navy);
   border-radius: 999px;
   padding: 11px 18px;
+  font: inherit;
   font-weight: 600;
   color: var(--navy);
   background: transparent;
   cursor: pointer;
-  font: inherit;
 }
 .btn.primary { background: var(--navy); color: var(--paper); }
 .text-link { font-weight: 600; text-decoration: none; color: var(--navy); }

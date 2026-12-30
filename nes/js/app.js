@@ -71,12 +71,30 @@
     } catch (e) {}
   }
 
+  const FRAME_MS = 1000 / 60.0988;
+  let lastTick = performance.now();
+  let frameAcc = 0;
+
   function frame(now) {
     raf = requestAnimationFrame(frame);
-    if (!running || paused) return;
-    nes.stepFrame();
-    blit();
-    frames++;
+    const dt = Math.min(100, Math.max(0, now - lastTick));
+    lastTick = now;
+    if (!running || paused) {
+      frameAcc = 0;
+      return;
+    }
+    frameAcc += dt;
+    let stepped = false;
+    let steps = 0;
+    while (frameAcc >= FRAME_MS && steps < 4) {
+      nes.stepFrame();
+      frameAcc -= FRAME_MS;
+      frames++;
+      steps++;
+      stepped = true;
+    }
+    if (frameAcc >= FRAME_MS) frameAcc = 0;
+    if (stepped) blit();
     if (now - lastFps >= 1000) {
       document.getElementById("fps").textContent = frames + " FPS";
       frames = 0;

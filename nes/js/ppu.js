@@ -62,20 +62,15 @@
     addr &= 0x0fff;
     const table = addr >> 10;
     const off = addr & 0x3ff;
-    let t = table;
+    let t;
     switch (this.mirroring) {
-      case 0: t = table & 1; break;          // horizontal (a/a/b/b) — vertical arrangement of tables
-      case 1: t = table >> 1; break;         // vertical   (a/b/a/b)
-      case 2: t = table; return this.nes.mapper.ppuRead(0x2000 + addr); // four-screen via cart
+      case 0: t = table < 2 ? 0 : 1; break; // horizontal: $2000=$2400, $2800=$2C00
+      case 1: t = table & 1; break;         // vertical:   $2000=$2800, $2400=$2C00
+      case 2: return this.nes.mapper.ppuRead(0x2000 + addr); // four-screen via cart
       case 3: t = 0; break;
       case 4: t = 1; break;
-      default: t = table & 1; break;
+      default: t = table < 2 ? 0 : 1; break;
     }
-    // Standard NES:
-    // Horizontal mirroring: $2000=$2400, $2800=$2C00  → table 0,1 ->0  and 2,3 ->1
-    // Vertical mirroring:   $2000=$2800, $2400=$2C00  → table 0,2 ->0  and 1,3 ->1
-    if (this.mirroring === 0) t = table < 2 ? 0 : 1; // horizontal
-    if (this.mirroring === 1) t = table & 1;         // vertical
     return this.vram[(t << 10) | off];
   };
 
@@ -208,13 +203,11 @@
   PPU.prototype.bgPixel = function (x) {
     if (!(this.mask & 0x08)) return 0;
     if (x < 8 && !(this.mask & 0x02)) return 0;
-    const fx = (x + this.x) & 7;
     // reconstruct coarse from v as it stands at start of scanline after copyX
     // We snapshot fine-x + v at scanline start in _slV
     const v = this._slV;
     const fineX = this._slX;
     const px = x + fineX;
-    const coarseX = ((v & 0x1f) + (px >> 3)) & 0xff;
     let nt = (v & 0x0c00);
     let cx = (v & 0x1f) + (px >> 3);
     if (cx >= 32) { cx -= 32; nt ^= 0x0400; }

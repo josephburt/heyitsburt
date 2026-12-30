@@ -226,7 +226,7 @@
   }
 
   APU.prototype.reset = function () {
-    this.write(0x15, 0);
+    this.write(0x4015, 0);
     this.cycles = 0;
     this.frame = 0;
     this.frameIrq = false;
@@ -299,7 +299,7 @@
     const t = this.tri.out();
     const n = this.noi.out();
     const pulse = p ? 95.88 / (8128 / p + 100) : 0;
-    const tn = 159.79 / (1 / ((t / 8227) + (n / 12241)) + 100);
+    const tn = (t || n) ? 159.79 / (1 / ((t / 8227) + (n / 12241)) + 100) : 0;
     return (pulse + tn) * 0.7;
   };
 

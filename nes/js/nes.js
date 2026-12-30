@@ -119,9 +119,12 @@
   };
 
   function hashRom(cart) {
-    let h = cart.mapperId + ":" + cart.prg.length + ":" + cart.chr.length;
-    for (let i = 0; i < Math.min(64, cart.prg.length); i++) h += ":" + cart.prg[i];
-    return h;
+    let h = 0x811c9dc5;
+    for (let i = 0; i < cart.prg.length; i++) {
+      h ^= cart.prg[i];
+      h = Math.imul(h, 0x01000193);
+    }
+    return cart.mapperId + ":" + cart.prg.length + ":" + cart.chr.length + ":" + (h >>> 0).toString(16);
   }
 
   g.NES = NES;

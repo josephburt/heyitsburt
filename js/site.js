@@ -48,14 +48,17 @@
 
     let w = 0;
     let h = 0;
+    let dpr = 1;
+    let rowImageData = null;
     let bins = new Float32Array(128);
     let inView = true;
     let tunerX = freqToX(HOME_FREQ);
     let acc = 0;
     let lastT = 0;
+    let rafId = 0;
 
     function resize() {
-      const dpr = Math.min(window.devicePixelRatio || 1, 1.75);
+      dpr = Math.min(window.devicePixelRatio || 1, 1.75);
       w = Math.max(1, Math.floor(canvas.clientWidth * dpr));
       h = Math.max(1, Math.floor(canvas.clientHeight * dpr));
       canvas.width = w;
@@ -64,6 +67,7 @@
       const scopeH = Math.max(1, Math.floor(h * 0.34));
       water.width = w;
       water.height = Math.max(1, h - scopeH);
+      rowImageData = waterCtx.createImageData(w, 1);
       waterCtx.fillStyle = PAPER;
       waterCtx.fillRect(0, 0, water.width, water.height);
       for (let i = 0; i < Math.min(120, water.height); i += 1) {
@@ -117,8 +121,10 @@
       if (water.height > 1) {
         waterCtx.drawImage(water, 0, 0, w, water.height - 1, 0, 1, w, water.height - 1);
       }
-      const row = waterCtx.createImageData(w, 1);
-      const data = row.data;
+      if (!rowImageData || rowImageData.width !== w) {
+        rowImageData = waterCtx.createImageData(w, 1);
+      }
+      const data = rowImageData.data;
       const n = bins.length;
       for (let i = 0; i < w; i += 1) {
         const idx = Math.min(n - 1, Math.floor((i / w) * n));
@@ -129,13 +135,12 @@
         data[p + 2] = rgb[2];
         data[p + 3] = 255;
       }
-      waterCtx.putImageData(row, 0, 0);
+      waterCtx.putImageData(rowImageData, 0, 0);
     }
 
     function paint() {
       const scopeH = Math.max(1, Math.floor(h * 0.34));
       const n = bins.length;
-      const dpr = window.devicePixelRatio || 1;
 
       ctx.fillStyle = PAPER;
       ctx.fillRect(0, 0, w, h);
@@ -180,37 +185,51 @@
       ctx.fillRect(tx - mark / 2, 8 * dpr, mark, mark);
     }
 
-    function loop(t) {
-      const running = inView && document.visibilityState === "visible" && !reduceMotion;
-      if (running) {
-        if (!lastT) lastT = t;
-        const dt = t - lastT;
-        lastT = t;
-        sample(t);
-        acc += dt;
-        if (acc > 42) {
-          acc = 0;
-          shiftWater();
+    function shouldRun() {
+      return inView && document.visibilityState === "visible" && !reduceMotion;
+    }
+
+    function syncLoop() {
+      if (shouldRun()) {
+        if (!rafId) {
+          lastT = 0;
+          rafId = requestAnimationFrame(loop);
         }
-        paint();
+      } else if (rafId) {
+        cancelAnimationFrame(rafId);
+        rafId = 0;
       }
-      requestAnimationFrame(loop);
+    }
+
+    function loop(t) {
+      rafId = 0;
+      if (!shouldRun()) return;
+      if (!lastT) lastT = t;
+      const dt = t - lastT;
+      lastT = t;
+      sample(t);
+      acc += dt;
+      if (acc > 42) {
+        acc = 0;
+        shiftWater();
+      }
+      paint();
+      rafId = requestAnimationFrame(loop);
     }
 
     resize();
-    if (!reduceMotion) requestAnimationFrame(loop);
+    if (!reduceMotion) syncLoop();
     else {
       sample(0);
       paint();
     }
 
     window.addEventListener("resize", resize);
-    document.addEventListener("visibilitychange", function () {
-      lastT = 0;
-    });
+    document.addEventListener("visibilitychange", syncLoop);
 
     const io = new IntersectionObserver(function (entries) {
       inView = Boolean(entries[0] && entries[0].isIntersecting);
+      syncLoop();
     }, { threshold: 0.05 });
     io.observe(canvas);
 

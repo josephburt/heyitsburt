@@ -105,7 +105,7 @@
   Mapper1.prototype.cpuWrite = function (addr, val) {
     if (addr >= 0x6000 && addr < 0x8000) { this.cart.prgRam[addr - 0x6000] = val; return; }
     if (addr < 0x8000) return;
-    if (val & 0x80) { this.shift = 0x10; this.ctrl |= 0x0c; return; }
+    if (val & 0x80) { this.shift = 0x10; this.ctrl |= 0x0c; this._bank(); return; }
     const complete = this.shift & 1;
     this.shift = (this.shift >> 1) | ((val & 1) << 4);
     if (!complete) return;
